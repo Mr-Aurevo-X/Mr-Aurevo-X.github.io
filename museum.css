@@ -177,7 +177,7 @@ nav .me {
   background: radial-gradient(ellipse 70% 60% at 50% 28%,#d5303c,#a5141f 75%);
 }
 .sw {
-  width: 800px;
+  width: 1250px;
 }
 .sw.l {
   right: calc(50% + var(--bw)/2 - 1px);
@@ -193,7 +193,7 @@ nav .me {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to var(--s),#2c040899,#0000 60%);
+  background: linear-gradient(to var(--s),#2c040899,#0000 480px);
 }
 .sw.l {
   --s: left;
@@ -230,13 +230,13 @@ nav .me {
   left: 50%;
   width: 3400px;
   margin-left: -1700px;
-  height: 940px;
+  height: 1420px;
 }
 .gl {
   top: 80%;
   transform-origin: 50% 0;
   transform: rotateX(90deg);
-  background: linear-gradient(#1c101299,#1c101200 45%),repeating-conic-gradient(#efe4d3 0 25%,#3a2226 0 50%) 50% 0/150px 150px;
+  background: linear-gradient(#1c101299,#1c101200 423px),repeating-conic-gradient(#efe4d3 0 25%,#3a2226 0 50%) 50% 0/150px 150px;
 }
 .cei {
   bottom: 92%;
@@ -731,6 +731,21 @@ nav .me {
 #hall .blob {
   left: calc(50% - 40px);
   bottom: 30px;
+}
+#hall .tn {
+  left: 24px;
+  top: 60%;
+  bottom: auto;
+}
+#hall .tn.r {
+  left: auto;
+  right: 24px;
+}
+.ar:disabled {
+  visibility: hidden;
+}
+.aside .say {
+  visibility: hidden;
 }
 .say {
   position: absolute;
@@ -1260,6 +1275,17 @@ footer :focus-visible {
     width: 50px;
     height: 50px;
     bottom: 10px;
+  }
+  #hall .tn {
+    left: 6px;
+    top: auto;
+    bottom: 60px;
+    width: 44px;
+    height: 44px;
+  }
+  #hall .tn.r {
+    left: auto;
+    right: 6px;
   }
   #pv {
     left: calc(50% - 92px);

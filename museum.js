@@ -37,9 +37,9 @@ if (document.documentElement.classList.contains("js")) {
   const roomName = (c) => T(...roomStyle(c));
   const floorName = (o) => T(...FLOORS[o]);
 
-  // Works shown in the entrance hall: one behind each door, two on each side wall.
+  // Works shown in the entrance hall: one behind each door, three on each side wall.
   const DOOR_VIEW = { windows: "dashboard", linux: "crypto-tracker", "web-android": "overwrapped", selfhosted: "fakevps" };
-  const SIDE_WALLS = { l: ["ai-interact", "hub-securite"], r: ["voidblob", "qrtools"] };
+  const SIDE_WALLS = { l: ["ai-interact", "hub-securite", "cryptoview"], r: ["voidblob", "qrtools", "pluriview"] };
 
   // Icons drawn here for the tools that have no icon file: stroke colour, 24 × 24 path.
   const DRAWN = {
@@ -269,6 +269,63 @@ if (document.documentElement.classList.contains("js")) {
     set("--mw", `${phone ? 272 : 500}px`);
     set("--gw", `${phone ? 230 : 330}px`);
     if (room) draw();
+    else face(facing, true);
+  };
+
+  /* In the hall the visitor turns on the spot, towards the paintings of the side walls.
+     Same measures as in museum.css: eye at 995 px, walls folded at 48°, paintings 236 px wide every 290 px. */
+  const EYE = 995, FOLD = (48 * Math.PI) / 180;
+  let facing = 0;                  // 0 = the doors, -1, -2… = left wall, 1, 2… = right wall
+  let turn = 0, near = 0;          // current angle (degrees) and step forward (px)
+  let mouseX = 0, mouseY = 0, lookX = 0, lookY = 0, turnFrame = 0, turnTime = 0;
+  const isPhone = () => innerWidth <= 760;
+  // One stop per painting on phones, one stop for the whole wall elsewhere.
+  const stops = (side) => (isPhone() ? $$(`.sw.${side} button`).length : 1);
+  const stance = (n) => {
+    if (!n) return [0, 0];
+    const half = $(".bw").offsetWidth / 2, along = 144 + 290 * (isPhone() ? Math.abs(n) - 1 : 1);
+    const x = half + along * Math.cos(FOLD), z = EYE - along * Math.sin(FOLD);
+    const zoom = isPhone() ? 1.27 : Math.max(1, Math.min(1.3, (stageWidth - 200) / 816));
+    return [(Math.sign(n) * Math.atan2(x, z) * 180) / Math.PI, Math.hypot(x, z) - EYE / zoom];
+  };
+  const aim = () => {
+    $("#hs").style.transform = `translateZ(${(EYE + near).toFixed(1)}px) rotateY(${turn.toFixed(3)}deg) translateZ(${-EYE}px) rotateY(${(lookX * 3.2).toFixed(3)}deg) rotateX(${(-lookY * 1.4).toFixed(3)}deg)`;
+    $$("#hall .rope").forEach((r, i) => { // the ropes stand on the floor: they slide with the view
+      const x = (stageWidth * 0.465 - 135) * (i ? 1 : -1), a = Math.atan(x / EYE) - (turn * Math.PI) / 180;
+      r.style.visibility = Math.abs(a) > 1.3 ? "hidden" : "";
+      r.style.transform = `translateX(${(EYE * Math.tan(Math.max(-1.3, Math.min(1.3, a))) - x).toFixed(1)}px)`;
+    });
+  };
+  const turning = (time) => {
+    turnFrame = 0;
+    if (room) return;
+    const [angle, step] = stance(facing), dt = Math.min(3, turnTime && time ? (time - turnTime) / 16.7 : 1);
+    const k = 1 - Math.pow(0.91, dt), soft = 1 - Math.pow(0.92, dt);
+    turnTime = time || 0;
+    turn += (angle - turn) * k;
+    near += (step - near) * k;
+    lookX += (mouseX - lookX) * soft;
+    lookY += (mouseY - lookY) * soft;
+    const still = Math.abs(angle - turn) < 0.02 && Math.abs(step - near) < 0.2;
+    if (still) [turn, near] = [angle, step];
+    aim();
+    if (!still || Math.abs(mouseX - lookX) + Math.abs(mouseY - lookY) > 0.002) turnFrame = requestAnimationFrame(turning);
+    else turnTime = 0;
+  };
+  const face = (n, now) => {
+    facing = Math.max(-stops("l"), Math.min(stops("r"), n));
+    $("#hall").classList.toggle("aside", facing !== 0);
+    const [left, right] = $$("#hall .tn"), wasOn = document.activeElement;
+    left.disabled = facing === -stops("l");
+    right.disabled = facing === stops("r");
+    if (wasOn === left && left.disabled) right.focus({ preventScroll: true });
+    if (wasOn === right && right.disabled) left.focus({ preventScroll: true });
+    left.setAttribute("aria-label", facing === 1 ? T("Revenir face aux portes", "Back to the doors") : T("Regarder à gauche", "Look left"));
+    right.setAttribute("aria-label", facing === -1 ? T("Revenir face aux portes", "Back to the doors") : T("Regarder à droite", "Look right"));
+    if (now || !moving) {
+      [turn, near] = stance(facing);
+      aim();
+    } else if (!turnFrame) turnFrame = requestAnimationFrame(turning);
   };
 
   const draw = () => {
@@ -362,6 +419,7 @@ if (document.documentElement.classList.contains("js")) {
     shown = -1;
     $("#hall").hidden = !!r;
     $("#room").hidden = !r;
+    if (!r) face(facing, true);
     if (r) {
       pos = goal = blob = n;
       $("#room").style.setProperty("--w", wall(r.c));
@@ -385,6 +443,7 @@ if (document.documentElement.classList.contains("js")) {
   const enter = (r, n, door) => {
     if (busy) return;
     const arrive = () => {
+      if (!r) facing = 0;
       setAddress(r ? address(r, r.works[n - 1]) : location.pathname + location.search, true);
       show(r, n);
       if (r) $(".rn b").focus({ preventScroll: true });
@@ -477,7 +536,8 @@ if (document.documentElement.classList.contains("js")) {
     <div id="hs"><div class="cei"></div><div class="gl"></div>${sideWall("l")}${sideWall("r")}
       <div class="wall bw"><h1>Mr-Aurevo-X</h1><p>${T("Outils locaux et gratuits, sans compte", "Free local tools, no account")}</p><div class="arcs">${OPEN_FLOORS.map(arch).join("")}</div></div>
     </div>
-    ${rope("l")}${rope("r")}${petButton(T("Choisis une porte.", "Pick a door."))}${motion}
+    ${rope("l")}${rope("r")}${petButton(T("Choisis une porte.", "Pick a door."))}
+    <button class="ar tn" data-turn="-1">←</button><button class="ar tn r" data-turn="1">→</button>${motion}
   </div>
   <div id="room" hidden>
     <div class="floor"></div><div id="ring"></div><div class="rn"></div>
@@ -522,7 +582,7 @@ if (document.documentElement.classList.contains("js")) {
     let t;
     if (dragged) { // the end of a drag is not a click
       dragged = false;
-      if (hit("#room")) {
+      if (hit("#scene")) {
         e.preventDefault();
         return;
       }
@@ -532,7 +592,9 @@ if (document.documentElement.classList.contains("js")) {
     else if (hit("[data-hall]")) {
       scrollTo({ top: 0 });
       if (room) enter(null, 0);
-    } else if ((t = hit("[data-near]"))) {
+      else face(0);
+    } else if ((t = hit("[data-turn]"))) face(facing + Number(t.dataset.turn));
+    else if ((t = hit("[data-near]"))) {
       if (!t.closest(".pn")?.inert) lookCloser(APPS[t.dataset.near]);
     } else if (hit("[data-close]")) $("#zoom").close();
     else if ((t = hit(".sh"))) t.setAttribute("aria-pressed", t.getAttribute("aria-pressed") !== "true");
@@ -563,17 +625,62 @@ if (document.documentElement.classList.contains("js")) {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (!room || e.target.id === "q" || $("#zoom").open || scrollY > innerHeight * 0.6) return;
+    if (busy || e.target.id === "q" || $("#zoom").open || scrollY > innerHeight * 0.6) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === "ArrowRight") go(goal + 1);
+    if (!room) {
+      if (e.key === "ArrowRight") face(facing + 1);
+      else if (e.key === "ArrowLeft") face(facing - 1);
+      else if (e.key === "Escape") face(0);
+    } else if (e.key === "ArrowRight") go(goal + 1);
     else if (e.key === "ArrowLeft") go(goal - 1);
     else if (e.key === "Escape") enter(null, 0);
   });
 
+  // Tab reaches a painting out of sight: turn towards it.
+  document.addEventListener("focusin", (e) => {
+    const b = !room && e.target.closest?.("#hs button");
+    if (!b || !b.matches(":focus-visible")) return;
+    const side = b.closest(".sw");
+    face(side ? (side.classList.contains("l") ? -1 : 1) * (isPhone() ? $$("button", side).indexOf(b) + 1 : 1) : 0);
+  });
+
+  // Dragging in the hall turns the view; it stops at the nearest wall or painting.
+  document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("#hall") || busy || e.button || e.target.closest(".ar,.mv")) return;
+    dragged = false;
+    const x0 = e.clientX, turn0 = turn, near0 = near, from = facing;
+    const all = Array.from({ length: stops("l") + stops("r") + 1 }, (_, i) => i - stops("l"));
+    const first = stance(all[0])[0], last = stance(all[all.length - 1])[0];
+    let dx = 0;
+    const move = (v) => {
+      dx = v.clientX - x0;
+      if (Math.abs(dx) < 6 && !dragged) return;
+      dragged = true;
+      cancelAnimationFrame(turnFrame);
+      turnFrame = 0;
+      turn = Math.max(first - 4, Math.min(last + 4, turn0 - (dx / scale / EYE) * (180 / Math.PI) * 1.5));
+      near = near0;
+      aim();
+    };
+    const up = () => {
+      removeEventListener("pointermove", move);
+      removeEventListener("pointerup", up);
+      removeEventListener("pointercancel", up);
+      if (!dragged) return;
+      const closest = all.reduce((a, b) => (Math.abs(stance(b)[0] - turn) < Math.abs(stance(a)[0] - turn) ? b : a));
+      face(closest === from && Math.abs(dx) > 50 ? from - Math.sign(dx) : closest);
+      setTimeout(() => { dragged = false; }, 0);
+    };
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", up);
+    addEventListener("pointercancel", up);
+  });
+
   document.addEventListener("pointerdown", (e) => {
     const area = e.target.closest("#room");
+    if (!area) return;
     dragged = false;
-    if (!area || busy || e.button || e.target.closest(".ct,.ar,.back,.blob,.mv")) return;
+    if (busy || e.button || e.target.closest(".ct,.ar,.back,.blob,.mv")) return;
     const x0 = e.clientX, pos0 = pos, goal0 = goal;
     let dx = 0;
     cancelAnimationFrame(frame);
@@ -606,19 +713,11 @@ if (document.documentElement.classList.contains("js")) {
   });
 
   // In the hall, the view follows the mouse a little.
-  let lookX = 0, lookY = 0, mouseX = 0, mouseY = 0, lookFrame = 0;
-  const look = () => {
-    lookX += (mouseX - lookX) * 0.08;
-    lookY += (mouseY - lookY) * 0.08;
-    const walls = $("#hs");
-    if (walls) walls.style.transform = `rotateY(${(lookX * 3.2).toFixed(3)}deg) rotateX(${(-lookY * 1.4).toFixed(3)}deg)`;
-    lookFrame = Math.abs(mouseX - lookX) + Math.abs(mouseY - lookY) > 0.002 ? requestAnimationFrame(look) : 0;
-  };
   document.addEventListener("pointermove", (e) => {
     if (room || !moving || e.pointerType === "touch") return;
     mouseX = (e.clientX / innerWidth) * 2 - 1;
     mouseY = (e.clientY / innerHeight) * 2 - 1;
-    if (!lookFrame) lookFrame = requestAnimationFrame(look);
+    if (!turnFrame && !dragged) turnFrame = requestAnimationFrame(turning);
   });
 
   addEventListener("resize", resize);
