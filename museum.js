@@ -38,7 +38,7 @@ if (document.documentElement.classList.contains("js")) {
   const floorName = (o) => T(...FLOORS[o]);
 
   // Works shown in the entrance hall: one behind each door, two on each side wall.
-  const DOOR_VIEW = { windows: "dashboard", linux: "hub-utilitaires-linux", "web-android": "overwrapped", selfhosted: "fakevps" };
+  const DOOR_VIEW = { windows: "dashboard", linux: "crypto-tracker", "web-android": "overwrapped", selfhosted: "fakevps" };
   const SIDE_WALLS = { l: ["ai-interact", "hub-securite"], r: ["voidblob", "qrtools"] };
 
   // Icons drawn here for the tools that have no icon file: stroke colour, 24 × 24 path.
