@@ -6,140 +6,22 @@
   <title>Mr-Aurevo-X — atelier d’outils locaux</title>
   <meta name="description" content="Outils locaux gratuits. Claude/Cursor construit, Mr-Aurevo-X teste et valide.">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/284610695?s=64">
-  <style>
-    :root {
-      --bg: #101010;
-      --panel: #161616;
-      --card: #1c1c1c;
-      --line: #2a2a2a;
-      --red: #e53935;
-      --red-dim: #8b1e1c;
-      --text: #ececec;
-      --muted: #9a9a9a;
-      --ok: #3dba6a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background: var(--bg);
-      font: 16px/1.5 system-ui, Segoe UI, sans-serif;
-    }
-    a { color: var(--text); }
-    a:hover { color: var(--red); }
-    .topbar {
-      height: 4px;
-      background: var(--red);
-    }
-    header, main, footer {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-    header { padding-top: 1.8rem; padding-bottom: 1.2rem; }
-    .prompt {
-      font: 13px/1 Consolas, ui-monospace, monospace;
-      color: var(--muted);
-    }
-    h1 { margin: .45rem 0 .35rem; font-size: 1.85rem; letter-spacing: -.02em; }
-    .lede { color: var(--muted); margin: 0 0 1.1rem; max-width: 38rem; }
-    .langs, nav { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .langs { margin-bottom: .8rem; }
-    .langs button, nav a {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      padding: .28rem .7rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font: inherit;
-      text-decoration: none;
-    }
-    .langs button.on, nav a:hover { border-color: var(--red); color: #fff; background: #241111; }
-    section { margin: 1.6rem 0 2.2rem; }
-    h2 { margin: 0 0 .35rem; font-size: 1.2rem; }
-    h2 span { color: var(--red); }
-    .cat { margin: 1rem 0 .5rem; font: 13px/1 Consolas, ui-monospace, monospace; color: var(--muted); }
-    .cat b { color: var(--red); font-weight: 600; }
-    .note { color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: .75rem;
-    }
-    article {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: .9rem .95rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: .35rem;
-      min-height: 132px;
-    }
-    article h3 { margin: 0; font-size: 1.02rem; }
-    article p { margin: 0; color: var(--muted); font-size: .88rem; flex: 1; }
-    .meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .8rem; }
-    .tag {
-      border-radius: 999px;
-      padding: .1rem .5rem;
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-    .tag.pub { color: var(--ok); border-color: #245c38; }
-    .tag.priv { color: #8ab4c9; border-color: #2a4450; }
-    .dl {
-      color: #fff;
-      background: var(--red);
-      border-radius: 6px;
-      padding: .15rem .55rem;
-      text-decoration: none;
-      font-size: .8rem;
-    }
-    .dl:hover { background: #c62828; color: #fff; }
-    .dl.badge { background: none; padding: 0; line-height: 0; }
-    .dl.badge img { display: block; height: 20px; border-radius: 6px; }
-    .dl.badge:hover img { filter: brightness(1.15); }
-    .meta span { display: inline-flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
-    .muted-link { color: var(--muted); font-size: .8rem; }
-    .wallets {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .85rem;
-    }
-    .wallets th, .wallets td {
-      text-align: left;
-      padding: .45rem .35rem;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    .wallets th { color: var(--muted); font-weight: 600; }
-    .wallets code {
-      font-size: .78rem;
-      word-break: break-all;
-      cursor: pointer;
-    }
-    .wallets button {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 6px;
-      padding: .12rem .45rem;
-      cursor: pointer;
-      font: inherit;
-      font-size: .75rem;
-    }
-    .wallets button:hover { border-color: var(--red); color: #fff; }
-    footer {
-      color: var(--muted);
-      font-size: .85rem;
-      padding-bottom: 2.4rem;
-    }
-    html[lang="en"] [data-fr] { display: none; }
-    html[lang="fr"] [data-en] { display: none; }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <script>
+    // The museum needs a recent browser; otherwise the plain list below is shown, in its own style.
+    // Written here (not swapped later) so that museum.js only starts once the style is loaded.
+    const recent = window.CSS && CSS.supports("color", "color-mix(in srgb, red, blue)");
+    if (recent) document.documentElement.className = "js";
+    document.write('<link rel="stylesheet" id="style" href="' + (recent ? "museum.css" : "plain.css") + '">');
+  </script>
+  <noscript><link rel="stylesheet" href="plain.css"></noscript>
 </head>
 <body>
+  <div id="app"></div>
+
+  <!-- The list below is the single source: museum.js reads it to build the museum. See README.md. -->
+  <div id="catalogue">
   <div class="topbar"></div>
   <header>
     <div class="prompt">mr-aurevo-x@workshop:~</div>
@@ -169,24 +51,24 @@
       <p class="note" data-fr>4 hubs admin, zip portable <code>Launch-Hub-*.zip</code>, UAC. Binaires non signés : SmartScreen possible.</p>
       <p class="note" data-en>4 admin hubs, portable <code>Launch-Hub-*.zip</code>, UAC. Unsigned binaries: SmartScreen may appear.</p>
       <div class="grid">
-        <article>
+        <article data-k="hub-systeme" data-icon data-shot="2">
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Systeme">Système</a></h3>
           <p data-fr>Ménage, RAM, process, désinstall.</p>
           <p data-en>Cleanup, RAM, processes, uninstall.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Systeme/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Systeme?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-reseau" data-icon data-shot="2">
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Reseau">Réseau</a></h3>
           <p data-fr>Adaptateurs, carte, traffic, Wi‑Fi.</p>
           <p data-en>Adapters, map, traffic, Wi‑Fi.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Reseau/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Reseau?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-securite" data-icon data-shot="2">
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Securite">Sécurité</a></h3>
           <p>FileGuard · CertView · RepoRadar · WinAudit</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Securite/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Securite?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-utilitaires" data-icon data-shot="2">
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Utilitaires">Utilitaires</a></h3>
           <p>UtilKit + MediaKit</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Utilitaires/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Utilitaires?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -196,17 +78,17 @@
       <h2 style="margin-top:1.4rem" data-en>Standalones</h2>
       <p class="cat"><b>›</b> utils/</p>
       <div class="grid">
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/QrTools">QrTools</a></h3>
           <p data-fr>QR simple + lot.</p><p data-en>Simple + batch QR.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/QrTools/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/QrTools?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/UnitConvert">UnitConvert</a></h3>
           <p data-fr>Unités + devises.</p><p data-en>Units + currencies.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/UnitConvert?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/TimeTools">TimeTools</a></h3>
           <p data-fr>Horodatage, chrono, Pomodoro.</p><p data-en>Timestamps, stopwatch, Pomodoro.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/TimeTools/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/TimeTools?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -219,22 +101,22 @@
       </div>
       <p class="cat"><b>›</b> news/</p>
       <div class="grid">
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/CryptoView-Releases">CryptoView</a></h3>
           <p data-fr>Actus crypto, cours, bulles, recherche.</p><p data-en>Crypto news, prices, bubbles, research.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/CryptoView-Releases?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/GamingView-Releases">GamingView</a></h3>
           <p data-fr>Journal : jeu, IA, informatique, industrie.</p><p data-en>News digest: gaming, AI, IT, industry.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/GamingView-Releases?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/PluriView-Releases">PluriView</a></h3>
           <p data-fr>Lecteur d’actu local : BE · FR · LU · UE · monde.</p><p data-en>Local news reader: BE · FR · LU · EU · world.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/PluriView-Releases?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/GameChangelog">GameChangelog</a></h3>
           <p data-fr>Patch notes Steam.</p><p data-en>Steam patch notes.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/GameChangelog/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/GameChangelog?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -242,7 +124,7 @@
       </div>
       <p class="cat"><b>›</b> gaming/</p>
       <div class="grid">
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/SoftTunes">SoftTunes</a></h3>
           <p data-fr>Prépa session + HUD FPS (pas un booster).</p><p data-en>Session prep + FPS HUD (not a booster).</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/SoftTunes/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/SoftTunes?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -250,17 +132,17 @@
       </div>
       <p class="cat"><b>›</b> privacy/</p>
       <div class="grid">
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/PixClean">PixClean</a></h3>
           <p>EXIF / GPS / XMP</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/PixClean/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/PixClean?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/LocalDock">LocalDock</a></h3>
           <p data-fr>Racines de confiance, scan, loopback.</p><p data-en>Trust roots, scan, loopback.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/LocalDock/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/LocalDock?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/LocalCrypt">LocalCrypt</a></h3>
           <p data-fr>Encodage, chiffrement AES-256-GCM, coffre.</p><p data-en>Encode, AES-256-GCM encryption, vault.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/LocalCrypt/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/LocalCrypt?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -268,7 +150,7 @@
       </div>
       <p class="cat"><b>›</b> monitoring/</p>
       <div class="grid">
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/Dashboard">Dashboard</a></h3>
           <p data-fr>CPU · GPU · RAM · ventilateurs · stockage · réseau.</p><p data-en>CPU · GPU · RAM · fans · storage · network.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Dashboard/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Dashboard?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -281,14 +163,14 @@
           <p data-fr>Vue 3D en direct de tes agents IA de code. Conçu pour Claude Code, adaptable aux autres.</p><p data-en>Live 3D view of your AI coding agents. Built for Claude Code, adaptable to others.</p>
           <div class="meta"><span class="tag pub">public</span> <span class="tag pub" data-fr>code source</span><span class="tag pub" data-en>source code</span></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/Memory-Core">Memory Core</a></h3>
           <p data-fr>Carte locale et en direct de ce dont se souvient ton assistant IA de code.</p><p data-en>Live, local map of what your AI coding assistant remembers.</p>
           <div class="meta"><span class="tag pub">public</span> <span class="tag pub" data-fr>code source</span><span class="tag pub" data-en>source code</span></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/AI-Interact">AI-Interact</a></h3>
-          <p data-fr>Version finale des deux : mémoire de Claude Code en cerveau 3D, un visage par session, contrôles du code.</p><p data-en>Final version of both: Claude Code’s memory as a 3D brain, a face per session, code checks.</p>
+          <p data-fr>Réunit AI Brain et Memory Core : mémoire de Claude Code en cerveau 3D, un visage par session, contrôles du code.</p><p data-en>AI Brain and Memory Core in one: Claude Code’s memory as a 3D brain, a face per session, code checks.</p>
           <div class="meta"><span class="tag pub">public</span> <span class="tag pub" data-fr>code source</span><span class="tag pub" data-en>source code</span></div>
         </article>
         <article>
@@ -314,7 +196,7 @@
       </div>
       <p class="cat"><b>›</b> funny/</p>
       <div class="grid">
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/VoidBlob">VoidBlob</a></h3>
           <p data-fr>Compagnon de bureau qui réagit à la RAM, au CPU et au disque.</p><p data-en>Desktop pet that reacts to RAM, CPU and disk.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/VoidBlob/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/VoidBlob?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -326,7 +208,7 @@
         </article>
       </div>
       <p class="note">Open source · GPL-3.0</p>
-      <h2 style="margin-top:1.4rem" data-fr>Privés</h2>
+      <h2 style="margin-top:1.4rem" data-cat="private" data-fr>Privés</h2>
       <h2 style="margin-top:1.4rem" data-en>Private</h2>
       <p class="note" data-fr>Pas encore publics — pas de lien pour l’instant.</p>
       <p class="note" data-en>Not public yet — no link for now.</p>
@@ -354,32 +236,32 @@
       <p class="note" data-fr>Launcher optionnel + 5 hubs GTK 4. Sources et Flatpak publics (GitHub Releases).</p>
       <p class="note" data-en>Optional launcher + 5 GTK 4 hubs. Public sources and Flatpaks (GitHub Releases).</p>
       <div class="grid">
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Linux-Command">Linux Command</a></h3>
           <p data-fr>Launcher / commander optionnel.</p><p data-en>Optional launcher / commander.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Linux-Command?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-systeme-linux" data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Systeme-Linux">Hub Système</a></h3>
           <p data-fr>Santé, process, paquets, disques, journaux.</p><p data-en>Health, processes, packages, disks, logs.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Systeme-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Systeme-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-reseau-linux" data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux">Hub Réseau</a></h3>
           <p data-fr>Interfaces, flotte, diagnostic.</p><p data-en>Interfaces, fleet, diagnostics.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Reseau-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-securite-linux" data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Securite-Linux">Hub Sécurité</a></h3>
           <p data-fr>Audit, secrets, permissions.</p><p data-en>Audit, secrets, permissions.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Securite-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Securite-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-utilitaires-linux" data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Utilitaires-Linux">Hub Utilitaires</a></h3>
           <p>Search · hash · PDF · images · disk map</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Utilitaires-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Utilitaires-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-k="hub-dev-linux" data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Hub-Dev-Linux">Hub Dev</a></h3>
           <p data-fr>Loopback + ports locaux.</p><p data-en>Loopback + local ports.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Hub-Dev-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Dev-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -388,17 +270,17 @@
       <h2 style="margin-top:1.4rem">Standalones</h2>
       <p class="cat"><b>›</b> news/</p>
       <div class="grid">
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/CryptoView-Linux">CryptoView</a></h3>
           <p data-fr>Actus crypto et cours, en Flatpak.</p><p data-en>Crypto news and prices, as a Flatpak.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/CryptoView-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/CryptoView-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/GamingView-Linux">GamingView</a></h3>
           <p data-fr>Actus jeu vidéo, IA, informatique, industrie.</p><p data-en>News digest: gaming, AI, IT, industry.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/GamingView-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/GamingView-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/PluriView-Linux">PluriView</a></h3>
           <p data-fr>Actus locales : BE · FR · LU · UE · monde.</p><p data-en>Local news reader: BE · FR · LU · EU · world.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/PluriView-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/PluriView-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -406,32 +288,32 @@
       </div>
       <p class="cat"><b>›</b> gaming/</p>
       <div class="grid">
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Diskloom-Linux">Diskloom</a></h3>
           <p data-fr>Espace disque de chaque jeu Steam et préfixe Proton.</p><p data-en>Disk space per Steam game and Proton prefix.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Diskloom-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Diskloom-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Patchroll-Linux">Patchroll</a></h3>
           <p data-fr>Notes de patch des jeux de ta bibliothèque Steam.</p><p data-en>Patch notes for the games in your Steam library.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Patchroll-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Patchroll-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Primer-Linux">Primer</a></h3>
           <p data-fr>Options de lancement Proton par jeu, sortie audio.</p><p data-en>Proton launch options per game, audio output.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Primer-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Primer-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Runspill-Linux">Runspill</a></h3>
           <p data-fr>Logs Steam/Proton, températures, ping.</p><p data-en>Steam/Proton logs, temperatures, ping.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Runspill-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Runspill-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Slagbin-Linux">Slagbin</a></h3>
           <p data-fr>Nettoie caches de shaders et préfixes Proton orphelins.</p><p data-en>Cleans shader caches and orphan Proton prefixes.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Slagbin-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Slagbin-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Vault-Linux">Vault</a></h3>
           <p data-fr>Sauvegarde et restaure tes sauvegardes de jeux.</p><p data-en>Back up and restore game saves, with snapshots.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Vault-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Vault-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -439,12 +321,12 @@
       </div>
       <p class="cat"><b>›</b> utils/</p>
       <div class="grid">
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Forge-Linux">Forge</a></h3>
           <p data-fr>Extraction zip/tar, découpe de fichiers, SHA-256.</p><p data-en>Extract zip/tar, split files, check SHA-256.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Forge-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Forge-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
         </article>
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Relay-Linux">Relay</a></h3>
           <p data-fr>Profils rsync avec essai à blanc et --delete sûr.</p><p data-en>rsync profiles with dry run and safe --delete.</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Relay-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Relay-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -452,7 +334,7 @@
       </div>
       <p class="cat"><b>›</b> monitoring/</p>
       <div class="grid">
-        <article>
+        <article data-icon>
           <h3><a href="https://github.com/Mr-Aurevo-X/Dashboard-Linux">Dashboard</a></h3>
           <p data-fr>CPU · GPU · RAM · disques · réseau (Flatpak).</p><p data-en>CPU · GPU · RAM · disks · network (Flatpak).</p>
           <div class="meta"><span class="tag pub">public</span> <a class="dl badge" href="https://github.com/Mr-Aurevo-X/Dashboard-Linux/releases/latest"><img src="https://img.shields.io/github/v/release/Mr-Aurevo-X/Dashboard-Linux?style=flat-square&amp;label=&amp;color=e53935" alt="latest release" loading="lazy"></a></div>
@@ -460,7 +342,7 @@
       </div>
       <p class="cat"><b>›</b> finance/</p>
       <div class="grid">
-        <article>
+        <article data-icon>
           <h3>Crypto Tracker</h3>
           <p data-fr>Surveillance crypto locale — pas un exchange, pas d’achat/vente.</p>
           <p data-en>Local crypto watch — not an exchange, no buy/sell.</p>
@@ -479,14 +361,14 @@
           <p data-fr>Vue 3D en direct de tes agents IA de code. Conçu pour Claude Code, adaptable aux autres.</p><p data-en>Live 3D view of your AI coding agents. Built for Claude Code, adaptable to others.</p>
           <div class="meta"><span class="tag pub">public</span> <span class="tag pub" data-fr>code source</span><span class="tag pub" data-en>source code</span></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/Memory-Core">Memory Core</a></h3>
           <p data-fr>Carte locale et en direct de ce dont se souvient ton assistant IA de code.</p><p data-en>Live, local map of what your AI coding assistant remembers.</p>
           <div class="meta"><span class="tag pub">public</span> <span class="tag pub" data-fr>code source</span><span class="tag pub" data-en>source code</span></div>
         </article>
-        <article>
+        <article data-icon data-shot="1">
           <h3><a href="https://github.com/Mr-Aurevo-X/AI-Interact#linux-and-macos">AI-Interact</a></h3>
-          <p data-fr>Version finale des deux. Pas de version Linux fournie : à adapter avec ton assistant IA, prompt inclus.</p><p data-en>Final version of both. No Linux build provided: port it with your AI assistant, prompt included.</p>
+          <p data-fr>Réunit AI Brain et Memory Core. Pas de version Linux fournie : à adapter avec ton assistant IA, prompt inclus.</p><p data-en>AI Brain and Memory Core in one. No Linux build provided: port it with your AI assistant, prompt included.</p>
           <div class="meta"><span class="tag pub">public</span> <span class="tag pub" data-fr>code source</span><span class="tag pub" data-en>source code</span></div>
         </article>
         <article>
@@ -505,7 +387,7 @@
           <div class="meta"><span class="tag pub">public</span> <span class="tag pub">MIT</span> <span class="tag pub" data-fr>code source</span><span class="tag pub" data-en>source code</span></div>
         </article>
       </div>
-      <h2 style="margin-top:1.4rem" data-fr>Privés</h2>
+      <h2 style="margin-top:1.4rem" data-cat="private" data-fr>Privés</h2>
       <h2 style="margin-top:1.4rem" data-en>Private</h2>
       <p class="note" data-fr>Pas encore publics — pas de lien pour l’instant.</p>
       <p class="note" data-en>Not public yet — no link for now.</p>
@@ -557,22 +439,22 @@
           <p data-fr>Coffre-fort AES Android, hors ligne.</p><p data-en>Offline AES vault for Android.</p>
           <div class="meta"><span class="tag priv" data-fr>privé</span><span class="tag priv" data-en>private</span></div>
         </article>
-        <article>
+        <article data-icon>
           <h3>Dashboard Android</h3>
           <p data-fr>Portage Android du Dashboard (jauges sur téléphone).</p><p data-en>Android port of Dashboard (phone gauges).</p>
           <div class="meta"><span class="tag priv" data-fr>privé</span><span class="tag priv" data-en>private</span></div>
         </article>
-        <article>
+        <article data-icon>
           <h3>CryptoView Android</h3>
           <p data-fr>Portage Android de CryptoView (APK).</p><p data-en>Android port of CryptoView (APK).</p>
           <div class="meta"><span class="tag priv" data-fr>privé</span><span class="tag priv" data-en>private</span></div>
         </article>
-        <article>
+        <article data-icon>
           <h3>GamingView Android</h3>
           <p data-fr>Portage Android de GamingView (APK).</p><p data-en>Android port of GamingView (APK).</p>
           <div class="meta"><span class="tag priv" data-fr>privé</span><span class="tag priv" data-en>private</span></div>
         </article>
-        <article>
+        <article data-icon>
           <h3>PluriView Android</h3>
           <p data-fr>Portage Android de PluriView (APK).</p><p data-en>Android port of PluriView (APK).</p>
           <div class="meta"><span class="tag priv" data-fr>privé</span><span class="tag priv" data-en>private</span></div>
@@ -599,8 +481,8 @@
     <section id="support">
       <h2 data-fr><span>Dons crypto</span></h2>
       <h2 data-en><span>Crypto donations</span></h2>
-      <p class="note" data-fr>Facultatif. Copie l’adresse dans le tableau — jamais depuis une capture. Vérifie le réseau.</p>
-      <p class="note" data-en>Optional. Copy the address from the table — never from a screenshot. Check the network.</p>
+      <p class="note" data-fr>Facultatif. Copie l’adresse ici, jamais depuis une capture, et vérifie le réseau.</p>
+      <p class="note" data-en>Optional. Copy the address here, never from a screenshot, and check the network.</p>
       <table class="wallets">
         <thead>
           <tr>
@@ -632,29 +514,40 @@
     Built by Claude/Cursor · Ideas &amp; QA by Mr-Aurevo-X ·
     <a href="https://github.com/Mr-Aurevo-X/Mr-Aurevo-X.github.io">source</a>
   </footer>
-  <script>
-    const root = document.documentElement;
-    const buttons = document.querySelectorAll("[data-set]");
-    function setLang(lang) {
-      root.lang = lang;
-      buttons.forEach((b) => b.classList.toggle("on", b.dataset.set === lang));
-      try { localStorage.setItem("lang", lang); } catch (_) {}
-    }
-    buttons.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.set)));
-    const saved = (() => { try { return localStorage.getItem("lang"); } catch (_) { return null; } })();
-    setLang(saved === "en" ? "en" : "fr");
+  </div>
 
-    document.querySelectorAll("[data-copy]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const value = btn.getAttribute("data-copy") || "";
-        try {
-          await navigator.clipboard.writeText(value);
-          const prev = btn.textContent;
-          btn.textContent = "OK";
-          setTimeout(() => { btn.textContent = prev; }, 1200);
-        } catch (_) {}
+  <script src="museum.js"></script>
+  <script>
+    if (!window.museumReady) plainPage();
+
+    // The museum did not start: show the plain list, with its two controls.
+    function plainPage() {
+      const root = document.documentElement;
+      root.className = "";
+      document.getElementById("style").href = "plain.css";
+      document.getElementById("app").remove();
+      const buttons = document.querySelectorAll("[data-set]");
+      function setLang(lang) {
+        root.lang = lang;
+        buttons.forEach((b) => b.classList.toggle("on", b.dataset.set === lang));
+        try { localStorage.setItem("lang", lang); } catch (_) {}
+      }
+      buttons.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.set)));
+      const saved = (() => { try { return localStorage.getItem("lang"); } catch (_) { return null; } })();
+      setLang(saved === "en" ? "en" : "fr");
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const value = btn.getAttribute("data-copy") || "";
+          try {
+            await navigator.clipboard.writeText(value);
+            const prev = btn.textContent;
+            btn.textContent = "OK";
+            setTimeout(() => { btn.textContent = prev; }, 1200);
+          } catch (_) {}
+        });
       });
-    });
+    }
   </script>
 </body>
 </html>
